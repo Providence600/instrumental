@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Instrumental Tools</title>
+    <link rel="stylesheet" href="instrument-pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Instrumental Tools</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="guitars.html" class="nav-link">Guitars</a></li>
+                    <li><a href="pianos.html" class="nav-link">Pianos</a></li>
+                    <li><a href="drums.html" class="nav-link">Drums</a></li>
+                    <li><a href="other-instruments.html" class="nav-link">Other</a></li>
+                    <li><a href="account.html" class="nav-link active">Account</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="account-section">
+        <div class="container">
+            <div class="account-sidebar">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>John Musician</h3>
+                    <p>john@example.com</p>
+                </div>
+                <nav class="account-nav">
+                    <a href="#" class="nav-item active" data-tab="orders">
+                        <i class="fas fa-box"></i> My Orders
+                    </a>
+                    <a href="#" class="nav-item" data-tab="wishlist">
+                        <i class="fas fa-heart"></i> Wishlist
+                    </a>
+                    <a href="#" class="nav-item" data-tab="recordings">
+                        <i class="fas fa-music"></i> My Recordings
+                    </a>
+                    <a href="#" class="nav-item" data-tab="progress">
+                        <i class="fas fa-chart-line"></i> Learning Progress
+                    </a>
+                    <a href="#" class="nav-item" data-tab="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="account-content">
+                <div class="tab-content active" id="orders">
+                    <h2>My Orders</h2>
+                    <div class="orders-list">
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-number">#12345</span>
+                                <span class="order-date">Dec 9, 2024</span>
+                                <span class="order-status shipped">Shipped</span>
+                            </div>
+                            <div class="order-items">
+                                <div class="order-product">
+                                    <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=60" alt="Guitar">
+                                    <div>
+                                        <h4>Premium Acoustic Guitar</h4>
+                                        <p>$899.99</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="track-btn">Track Package</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="wishlist">
+                    <h2>My Wishlist</h2>
+                    <div class="wishlist-grid" id="wishlistItems">
+                        <!-- Wishlist items will be populated here -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="recordings">
+                    <h2>My Recordings</h2>
+                    <div class="recordings-list">
+                        <div class="recording-item">
+                            <div class="recording-info">
+                                <h4>Piano Melody #1</h4>
+                                <p>Recorded on Dec 8, 2024</p>
+                            </div>
+                            <div class="recording-controls">
+                                <button class="play-recording-btn"><i class="fas fa-play"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i></button>
+                                <button class="share-btn"><i class="fas fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="progress">
+                    <h2>Learning Progress</h2>
+                    <div class="progress-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-guitar"></i>
+                            <h3>Guitar</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p>65% Complete</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-piano"></i>
+                            <h3>Piano</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <p>40% Complete</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-drum"></i>
+                            <h3>Drums</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%"></div>
+                            </div>
+                            <p>25% Complete</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="settings">
+                    <h2>Account Settings</h2>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="John Musician">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" value="+1 (555) 123-4567">
+                        </div>
+                        <button type="submit" class="save-btn">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked item
+                item.classList.add('active');
+                const tabId = item.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Populate wishlist from localStorage
+        function populateWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const container = document.getElementById('wishlistItems');
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = '<p>No items in your wishlist yet.</p>';
+                return;
+            }
+            
+            container.innerHTML = wishlist.map(item => `
+                <div class="wishlist-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <p>$${item.price}</p>
+                    <button onclick="removeFromWishlist(${item.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeFromWishlist(id) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            wishlist = wishlist.filter(item => item.id !== id);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            populateWishlist();
+        }
+
+        // Initialize
+        populateWishlist();
+    </script>
+</body>
+</html>

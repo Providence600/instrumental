@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pianos - Explore Our Collection</title>
+    <link rel="stylesheet" href="instrument-pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Instrumental Tools</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="guitars.html" class="nav-link">Guitars</a></li>
+                    <li><a href="pianos.html" class="nav-link active">Pianos</a></li>
+                    <li><a href="drums.html" class="nav-link">Drums</a></li>
+                    <li><a href="other-instruments.html" class="nav-link">Other</a></li>
+                    <li><a href="account.html" class="nav-link">Account</a></li>
+                </ul>
+                <div class="cart-container" onclick="window.location.href='cart.html'">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-instrument piano-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in"><i class="fas fa-piano"></i> Explore Pianos</h1>
+            <p class="fade-in-delay">From classical elegance to modern digital innovation</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All Pianos</button>
+                <button class="filter-btn" data-filter="digital">Digital</button>
+                <button class="filter-btn" data-filter="acoustic">Acoustic</button>
+                <button class="filter-btn" data-filter="grand">Grand</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-piano">
+        <div class="container">
+            <h2>Virtual Piano - Try It Now!</h2>
+            <div class="piano-container">
+                <div class="piano-keys" id="pianoKeys"></div>
+                <div class="piano-controls">
+                    <button class="piano-control-btn" id="recordBtn"><i class="fas fa-circle"></i> Record</button>
+                    <button class="piano-control-btn" id="playbackBtn"><i class="fas fa-play"></i> Playback</button>
+                    <button class="piano-control-btn" id="clearBtn"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="container">
+            <h2>Our Piano Collection</h2>
+            <div class="piano-grid" id="pianoGrid"></div>
+        </div>
+    </section>
+
+    <section class="features-showcase">
+        <div class="container">
+            <h2>Piano Features Comparison</h2>
+            <div class="features-table-container">
+                <table class="features-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Digital Piano</th>
+                            <th>Acoustic Piano</th>
+                            <th>Grand Piano</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Weighted Keys</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Volume Control</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Recording</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Maintenance</td>
+                            <td>Low</td>
+                            <td>Medium</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>Portability</td>
+                            <td>High</td>
+                            <td>Low</td>
+                            <td>Very Low</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <span>Instrumental Tools</span>
+                    </div>
+                    <p>Your trusted partner in musical excellence.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Instrumental Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="audio-engine.js"></script>
+    <script src="cart.js"></script>
+    <script src="pianos.js"></script>
+</body>
+</html>

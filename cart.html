@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Instrumental Tools</title>
+    <link rel="stylesheet" href="instrument-pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Instrumental Tools</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="guitars.html" class="nav-link">Guitars</a></li>
+                    <li><a href="pianos.html" class="nav-link">Pianos</a></li>
+                    <li><a href="drums.html" class="nav-link">Drums</a></li>
+                    <li><a href="other-instruments.html" class="nav-link">Other</a></li>
+                    <li><a href="cart.html" class="nav-link active">Cart</a></li>
+                </ul>
+                <div class="cart-container">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cart-section">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be populated here -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">$29.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">
+                        <i class="fas fa-credit-card"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <span>Instrumental Tools</span>
+                    </div>
+                    <p>Your trusted partner in musical excellence.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Instrumental Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        // Cart page specific functionality
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const subtotalElement = document.getElementById('subtotal');
+            const taxElement = document.getElementById('tax');
+            const totalElement = document.getElementById('total');
+            
+            if (cart.items.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some instruments to get started!</p>
+                        <a href="index.html" class="continue-shopping-btn">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = cart.items.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100'}" alt="${item.name}">
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p class="item-price">$${item.price}</p>
+                    </div>
+                    <div class="quantity-controls">
+                        <button onclick="cart.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="cart.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                    <div class="item-total">$${(item.price * item.quantity).toFixed(2)}</div>
+                    <button class="remove-btn" onclick="cart.removeItem(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            const subtotal = cart.getTotal();
+            const tax = subtotal * 0.08; // 8% tax
+            const shipping = subtotal > 100 ? 0 : 29.99;
+            const total = subtotal + tax + shipping;
+            
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Initialize cart display
+        renderCartItems();
+        
+        // Update display when cart changes
+        const originalUpdateDisplay = cart.updateCartDisplay;
+        cart.updateCartDisplay = function() {
+            originalUpdateDisplay.call(this);
+            renderCartItems();
+        };
+        
+        // Checkout functionality
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.items.length === 0) {
+                cart.showNotification('Your cart is empty!', 'error');
+                return;
+            }
+            
+            // Simulate checkout process
+            cart.showNotification('Redirecting to checkout...', 'info');
+            setTimeout(() => {
+                window.location.href = 'checkout.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Instruments - Explore Our Collection</title>
+    <link rel="stylesheet" href="instrument-pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Instrumental Tools</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="guitars.html" class="nav-link">Guitars</a></li>
+                    <li><a href="pianos.html" class="nav-link">Pianos</a></li>
+                    <li><a href="drums.html" class="nav-link">Drums</a></li>
+                    <li><a href="other-instruments.html" class="nav-link active">Other</a></li>
+                    <li><a href="account.html" class="nav-link">Account</a></li>
+                </ul>
+                <div class="cart-container" onclick="window.location.href='cart.html'">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-instrument other-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in"><i class="fas fa-music"></i> Other Instruments</h1>
+            <p class="fade-in-delay">Discover the world of strings, winds, and more</p>
+        </div>
+    </section>
+
+    <section class="categories-showcase">
+        <div class="container">
+            <h2>Instrument Categories</h2>
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="strings">Strings</button>
+                <button class="category-tab" data-category="woodwinds">Woodwinds</button>
+                <button class="category-tab" data-category="brass">Brass</button>
+                <button class="category-tab" data-category="percussion">Percussion</button>
+            </div>
+            <div class="category-content" id="categoryContent"></div>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="container">
+            <h2>Featured Instruments</h2>
+            <div class="other-grid" id="otherGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <span>Instrumental Tools</span>
+                    </div>
+                    <p>Your trusted partner in musical excellence.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Instrumental Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="audio-engine.js"></script>
+    <script src="cart.js"></script>
+    <script src="other-instruments.js"></script>
+</body>
+</html>

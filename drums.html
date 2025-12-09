@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drums - Explore Our Collection</title>
+    <link rel="stylesheet" href="instrument-pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Instrumental Tools</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="guitars.html" class="nav-link">Guitars</a></li>
+                    <li><a href="pianos.html" class="nav-link">Pianos</a></li>
+                    <li><a href="drums.html" class="nav-link active">Drums</a></li>
+                    <li><a href="other-instruments.html" class="nav-link">Other</a></li>
+                    <li><a href="account.html" class="nav-link">Account</a></li>
+                </ul>
+                <div class="cart-container" onclick="window.location.href='cart.html'">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-instrument drums-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in"><i class="fas fa-drum"></i> Explore Drums</h1>
+            <p class="fade-in-delay">Feel the rhythm, master the beat</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All Drums</button>
+                <button class="filter-btn" data-filter="acoustic">Acoustic</button>
+                <button class="filter-btn" data-filter="electronic">Electronic</button>
+                <button class="filter-btn" data-filter="percussion">Percussion</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="drum-pad-section">
+        <div class="container">
+            <h2>Virtual Drum Kit - Play Now!</h2>
+            <div class="drum-kit">
+                <div class="drum-pad" data-sound="kick" data-key="Space">
+                    <i class="fas fa-circle"></i>
+                    <span>Kick</span>
+                    <small>Space</small>
+                </div>
+                <div class="drum-pad" data-sound="snare" data-key="D">
+                    <i class="fas fa-circle"></i>
+                    <span>Snare</span>
+                    <small>D</small>
+                </div>
+                <div class="drum-pad" data-sound="hihat" data-key="F">
+                    <i class="fas fa-circle"></i>
+                    <span>Hi-Hat</span>
+                    <small>F</small>
+                </div>
+                <div class="drum-pad" data-sound="tom1" data-key="J">
+                    <i class="fas fa-circle"></i>
+                    <span>Tom 1</span>
+                    <small>J</small>
+                </div>
+                <div class="drum-pad" data-sound="tom2" data-key="K">
+                    <i class="fas fa-circle"></i>
+                    <span>Tom 2</span>
+                    <small>K</small>
+                </div>
+                <div class="drum-pad" data-sound="crash" data-key="L">
+                    <i class="fas fa-circle"></i>
+                    <span>Crash</span>
+                    <small>L</small>
+                </div>
+            </div>
+            <div class="drum-controls">
+                <button class="drum-control-btn" id="metronomeBtn"><i class="fas fa-clock"></i> Metronome</button>
+                <input type="range" id="tempoSlider" min="60" max="200" value="120">
+                <span id="tempoDisplay">120 BPM</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="container">
+            <h2>Our Drum Collection</h2>
+            <div class="drums-grid" id="drumsGrid"></div>
+        </div>
+    </section>
+
+    <section class="rhythm-patterns">
+        <div class="container">
+            <h2>Learn Rhythm Patterns</h2>
+            <div class="patterns-grid">
+                <div class="pattern-card">
+                    <h3>Basic Rock Beat</h3>
+                    <div class="pattern-visual">
+                        <div class="beat active"></div>
+                        <div class="beat"></div>
+                        <div class="beat active"></div>
+                        <div class="beat"></div>
+                    </div>
+                    <button class="play-pattern-btn"><i class="fas fa-play"></i> Play Pattern</button>
+                </div>
+                <div class="pattern-card">
+                    <h3>Jazz Swing</h3>
+                    <div class="pattern-visual">
+                        <div class="beat active"></div>
+                        <div class="beat"></div>
+                        <div class="beat"></div>
+                        <div class="beat active"></div>
+                    </div>
+                    <button class="play-pattern-btn"><i class="fas fa-play"></i> Play Pattern</button>
+                </div>
+                <div class="pattern-card">
+                    <h3>Funk Groove</h3>
+                    <div class="pattern-visual">
+                        <div class="beat active"></div>
+                        <div class="beat active"></div>
+                        <div class="beat"></div>
+                        <div class="beat active"></div>
+                    </div>
+                    <button class="play-pattern-btn"><i class="fas fa-play"></i> Play Pattern</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <span>Instrumental Tools</span>
+                    </div>
+                    <p>Your trusted partner in musical excellence.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Instrumental Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="audio-engine.js"></script>
+    <script src="cart.js"></script>
+    <script src="drums.js"></script>
+</body>
+</html>
